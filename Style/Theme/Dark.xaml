@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="ButtonBackground" Color="#031714"/>
+    <SolidColorBrush x:Key="ButtonHover" Color="#152d29"/>
+    <SolidColorBrush x:Key="ButtonPressed" Color="#7a0000"/>
+    <SolidColorBrush x:Key="ButtonForeground" Color="#f6fefd"/>
+    <SolidColorBrush x:Key="ButtonBorder" Color="#f6fefd"/>
+
+    <SolidColorBrush x:Key="ButtonBackgroundSpecial" Color="#75aea7"/>
+    <SolidColorBrush x:Key="ButtonForegroundSpecial" Color="#f6fefd"/>
+
+    <SolidColorBrush x:Key="WindowBackground" Color="#152d29"/>
+
+    <SolidColorBrush x:Key="TextboxBorder" Color="#f6fefd"/>
+    <SolidColorBrush x:Key="TextboxBackground" Color="#152d29"/>
+    <SolidColorBrush x:Key="TextboxPressed" Color="#7a0000"/>
+    <SolidColorBrush x:Key="TextboxForeground" Color="#f6fefd"/>
+
+    <SolidColorBrush x:Key="TextColor" Color="#f6fefd"/>
+
+    <SolidColorBrush x:Key="List" Color="#8BE3D7"/>
+</ResourceDictionary>

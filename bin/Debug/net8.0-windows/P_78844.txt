@@ -1,0 +1,1 @@
+{"IdP":"78844","NameP":"dfsdf","LastNameP":"dfsdf","MiddleNameP":"sdfsdf","BirthdayP":null,"PhoneNumberP":"sdfsdf","AppointmentStories":[{"Date":null,"DoctorId":"asdf","Diagnosis":"asdasd","Recomendations":"asdasd"}]}

@@ -1,0 +1,129 @@
+﻿<Page x:Class="pract8_trpo.EditPacient"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:pract8_trpo"
+      xmlns:validators="clr-namespace:pract8_trpo.Validation"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="EditPacient">
+
+    <Grid Style="{DynamicResource PanelGrid}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="130"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Изменение пациента" Style="{DynamicResource Bold}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+        <Label Content="Измените имя:" Grid.Row="1" Grid.Column="0"/>
+        <TextBox  Grid.Row="1" Grid.Column="1" Style="{DynamicResource RegBox}" x:Name="nameEdit">
+            <TextBox.Text>
+                <Binding Path="NameP" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:NameVal/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <ItemsControl Grid.Row="2" Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=nameEdit, Path=(Validation.Errors)}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Label Content="Измените фамилию:" Grid.Row="3" Grid.Column="0"/>
+        <TextBox  Grid.Row="3" Grid.Column="1" Style="{DynamicResource RegBox}" x:Name="lastNameEdit">
+            <TextBox.Text>
+                <Binding Path="LastNameP" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:NameVal/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <ItemsControl Grid.Row="4" Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=lastNameEdit, Path=(Validation.Errors)}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Label Content="Измените отчество:" Grid.Row="5" Grid.Column="0"/>
+        <TextBox  Grid.Row="5" Grid.Column="1" Style="{DynamicResource RegBox}" x:Name="middleNameEdit">
+            <TextBox.Text>
+                <Binding Path="MiddleNameP" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:NameVal/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <ItemsControl Grid.Row="6" Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=middleNameEdit, Path=(Validation.Errors)}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Label Content="Измените дату рождения:" Grid.Row="7" Grid.Column="0"/>
+        <DatePicker Name="birthday" Grid.Row="7" Grid.Column="1">
+            <DatePicker.SelectedDate>
+                <Binding Path="BirthdayP" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:DateVal/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </DatePicker.SelectedDate>
+        </DatePicker>
+        <ItemsControl Grid.Row="8" Grid.Column="1" Foreground="Red" FontSize="12"
+                      ItemsSource="{Binding ElementName=birthday, Path=(Validation.Errors)}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Label Content="Измените номер телефона:" Grid.Row="9" Grid.Column="0"/>
+        <TextBox Style="{DynamicResource RegBox}" Name="phoneTextBox" Grid.Row="9" Grid.Column="1">
+            <TextBox.Text>
+                <Binding Path="PhoneNumberP" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:Number/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <ItemsControl Grid.Row="10" Grid.Column="1" Margin="0,25,0,0" Foreground="Red" FontSize="12"
+                      ItemsSource="{Binding ElementName=phoneTextBox, Path=(Validation.Errors)}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Grid.Row="11" Grid.Column="1" Content="Изменить" Style="{DynamicResource SaveButton}" Click="EditButton_Click"/>
+        <Button Grid.Row="11" Grid.Column="0" Content="Назад" Style="{DynamicResource BackButton}" Click="Button_Click_1"/>
+    </Grid>
+</Page>

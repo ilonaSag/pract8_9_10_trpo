@@ -1,0 +1,35 @@
+<ResourceDictionary
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="StackPanel" x:Key="RegPanelStack">
+        <Setter Property="Width" Value="300"/>
+        <Setter Property="Margin" Value="20"/>
+    </Style>
+    <Style TargetType="StackPanel" x:Key="LoginPanelStack">
+        <Setter Property="Margin" Value="20"/>
+    </Style>
+    <Style TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal"/>
+    </Style>
+    <Style TargetType="StackPanel" x:Key="Vert">
+        <Setter Property="Orientation" Value="Vertical"/>
+    </Style>
+    <Style TargetType="StackPanel" x:Key="Priem">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Orientation" Value="Vertical"/>
+    </Style>
+    <Style TargetType="DockPanel" x:Key="RegPanelDock">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="Grid" x:Key="PanelGrid">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="WrapPanel" x:Key="Wrap">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Orientation" Value="Vertical"/>
+    </Style>
+</ResourceDictionary>

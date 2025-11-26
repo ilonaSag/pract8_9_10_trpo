@@ -1,0 +1,149 @@
+﻿<Page x:Class="pract8_trpo.PriemPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:validators="clr-namespace:pract8_trpo.Validation"
+      xmlns:local="clr-namespace:pract8_trpo"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PriemPage">
+    <Page.Resources>
+        <local:NumberConverter x:Key="NumberConverter"/>
+    </Page.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+        <WrapPanel Style="{DynamicResource Wrap}">
+            <StackPanel Grid.Row="1" Grid.Column="1" x:Name="info" Style="{DynamicResource Vert}">
+                <StackPanel >
+                    <TextBlock Text="Имя: " Style="{DynamicResource InfoText}"/>
+                    <TextBlock Text="{Binding IdP}" Style="{DynamicResource InfoText}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Фамилия: " Style="{DynamicResource InfoText}"/>
+                    <TextBlock Text="{Binding NameP}" Style="{DynamicResource InfoText}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Отчество: " Style="{DynamicResource InfoText}"/>
+                    <TextBlock Text="{Binding LastNameP}" Style="{DynamicResource InfoText}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="{Binding Days}" Style="{DynamicResource InfoText}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="День рождения: " Style="{DynamicResource InfoText}"/>
+                    <TextBlock Text="{Binding BirthdayP}" Style="{DynamicResource InfoText}" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Номер телефона: " Style="{DynamicResource InfoText}"/>
+                    <TextBlock Text="{Binding PhoneNumberP, Converter={StaticResource NumberConverter}}" Style="{DynamicResource InfoText}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Возраст: " Style="{DynamicResource InfoText}"/>
+                    <TextBlock Text="{Binding AgeDisplay}" Style="{DynamicResource InfoText}"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="Pri" Style="{DynamicResource Vert}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Дата посещения " Style="{DynamicResource InfoText}"/>
+                    <DatePicker Name="date" Grid.Row="7" Grid.Column="1">
+                        <DatePicker.SelectedDate>
+                            <Binding Path="Date" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:DateVal/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </DatePicker.SelectedDate>
+                    </DatePicker>
+                    <ItemsControl Foreground="Red" FontSize="12"
+              ItemsSource="{Binding ElementName=Date, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="130"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Диагноз: " Style="{DynamicResource InfoText}"/>
+                    <TextBox  Grid.Row="0" Grid.Column="1" Style="{DynamicResource RegBox}" x:Name="diag">
+                        <TextBox.Text>
+                            <Binding Path="Diagnosis" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:NameVal/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Grid.Row="1" Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=diag, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Рекомендации: " Style="{DynamicResource InfoText}"/>
+                    <TextBox  Grid.Row="2" Grid.Column="1" Style="{DynamicResource RegBox}" x:Name="recom">
+                        <TextBox.Text>
+                            <Binding Path="Recomendations" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <validators:NameVal/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Grid.Row="3" Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=recom, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Grid.Row="4" Grid.Column="1" Style="{DynamicResource SaveButton}" Content="Сохранить" Click="SaveButton_Click" ></Button>
+                    <Button Grid.Row="4" Grid.Column="0" Style="{DynamicResource BackButton}" Content="Назад" Click="BackButton_Click" HorizontalAlignment="Right"></Button>
+                </Grid>
+            </StackPanel>
+        </WrapPanel>
+        
+        <ListView ItemsSource="{Binding AppointmentStories}" x:Name="list" Height="300" Grid.Column="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Style="{StaticResource Vert}">
+                        <StackPanel>
+                            <TextBlock Text="Дата приема: "/>
+                            <TextBlock Text="{Binding Date}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Доктор: "/>
+                            <TextBlock Text="{Binding DoctorId}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Диагноз: "/>
+                            <TextBlock Text="{Binding Diagnosis}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Рекомендации: "/>
+                            <TextBlock Text="{Binding Recomendations}"/>
+                        </StackPanel>
+                        
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
